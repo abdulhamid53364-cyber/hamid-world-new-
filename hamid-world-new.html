@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>HAMID WORLD — Beyond The Ordinary</title>
+<meta name="description" content="HAMID WORLD — a futuristic digital brand built around creativity, technology and forward thinking.">
+<style>
+:root{--bg:#050914;--panel:#0b1426;--blue:#20c8ff;--blue2:#087bff;--white:#eef8ff;--muted:#91a7bd;--line:#1a3a58}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+#stars{position:fixed;inset:0;z-index:-3;width:100%;height:100%;pointer-events:none}
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#063b6540,transparent 50%),radial-gradient(circle at 90% 80%,#0753a322,transparent 35%),linear-gradient(#050914,#060c19 55%,#040812)}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.wrap{width:min(1160px,90%);margin:auto}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff0b;background:#050914bd;backdrop-filter:blur(18px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:950;letter-spacing:2px;font-size:1.05rem}.logo span{color:var(--blue);text-shadow:0 0 18px #20c8ff90}
+.navlinks{display:flex;gap:30px;color:#9bb0c4;font-size:.86rem}.navlinks a{transition:.2s}.navlinks a:hover{color:var(--blue)}
+.navcta,.btn{border:1px solid #20c8ff70;background:linear-gradient(120deg,#20c8ff,#087bff);color:#00101b;padding:12px 19px;border-radius:6px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 25px #087bff30;transition:.25s}
+.navcta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 0 32px #20c8ff65}
+.btn.ghost{background:#07142480;color:var(--white);border-color:#28618a;box-shadow:none}
+.menu{display:none;background:none;color:var(--white);border:1px solid var(--line);padding:9px 12px;border-radius:5px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:76px 0 90px}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font-size:.73rem;letter-spacing:2.4px;text-transform:uppercase;border:1px solid #20c8ff42;background:#20c8ff0b;padding:9px 13px;border-radius:3px}
+.pulse{width:7px;height:7px;background:var(--blue);border-radius:50%;box-shadow:0 0 12px var(--blue);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--blue)}}
+h1{font-size:clamp(3.5rem,7.6vw,7rem);line-height:.91;letter-spacing:-.075em;margin:27px 0 24px;font-weight:950}
+h1 .outline{color:transparent;-webkit-text-stroke:1.5px #7bdfff;text-shadow:0 0 28px #087bff35}
+h1 .blue{color:var(--blue);text-shadow:0 0 35px #087bff65}
+.lead{color:var(--muted);line-height:1.8;max-width:520px;font-size:1.02rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.meta{display:flex;gap:23px;flex-wrap:wrap;margin-top:34px;color:#718ba4;font-size:.75rem;letter-spacing:1px;text-transform:uppercase}
+.meta span:before{content:"◆";color:var(--blue);font-size:.6rem;margin-right:8px}
+.stage{height:500px;display:grid;place-items:center;position:relative;perspective:1100px;isolation:isolate}
+.halo{position:absolute;width:390px;height:390px;border:1px solid #20c8ff55;border-radius:50%;transform:rotateX(70deg) rotateZ(-22deg);box-shadow:0 0 45px #087bff15,inset 0 0 40px #087bff16;animation:orbit 18s linear infinite}
+.halo.two{width:460px;height:460px;border-color:#168cff30;transform:rotateX(70deg) rotateZ(40deg);animation-direction:reverse;animation-duration:25s}
+@keyframes orbit{to{transform:rotateX(70deg) rotateZ(338deg)}}
+.reactor{width:245px;height:245px;position:relative;transform-style:preserve-3d;animation:levitate 6s ease-in-out infinite}
+@keyframes levitate{0%,100%{transform:translateY(0) rotateX(-10deg) rotateY(-18deg)}50%{transform:translateY(-17px) rotateX(10deg) rotateY(18deg)}}
+.shell{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 25%,#b8f6ff 0,#30cfff 5%,#087bff 22%,#06316c 48%,#07142c 70%,#020711 85%);box-shadow:inset -25px -25px 55px #020611, inset 10px 10px 30px #b7f6ff70,0 0 55px #087bff70,0 0 120px #087bff28}
+.shell:before,.shell:after{content:"";position:absolute;inset:-12px;border:1px solid #66dcff99;border-radius:50%;transform:rotateX(75deg) rotateZ(30deg)}
+.shell:after{inset:-30px;border-color:#168cff66;transform:rotateX(75deg) rotateZ(-45deg)}
+.cross{position:absolute;inset:25px;border:1px solid #b1f4ff75;border-radius:50%;transform:rotateY(75deg)}
+.reactor-label{position:absolute;inset:0;display:grid;place-items:center;text-align:center;transform:translateZ(65px);text-shadow:0 0 20px #20c8ff}
+.reactor-label strong{font-size:3.3rem;letter-spacing:-4px}.reactor-label small{display:block;font-size:.55rem;letter-spacing:4px;color:#c9f7ff}
+.float{position:absolute;z-index:4;padding:13px 16px;background:#08172be8;border:1px solid #1d6b9a;border-radius:5px;box-shadow:0 15px 50px #0008;backdrop-filter:blur(12px);animation:float 5s ease-in-out infinite}
+.float b{font-size:.84rem;display:block}.float small{color:#87a6c0;font-size:.68rem}
+.f1{left:0;top:75px}.f2{right:-4px;bottom:70px;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-12px)}}
+section{padding:90px 0;scroll-margin-top:75px}
+.section-title{text-align:center;max-width:690px;margin:0 auto 45px}
+.kicker{color:var(--blue);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;font-weight:850}
+h2{font-size:clamp(2rem,4.5vw,3.6rem);letter-spacing:-.055em;line-height:1.05;margin:14px 0}
+.section-title p,.muted{color:var(--muted);line-height:1.75}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{min-height:230px;padding:27px;border:1px solid #183753;background:linear-gradient(145deg,#0d1c30,#081120);position:relative;overflow:hidden;transform-style:preserve-3d;transition:.3s}
+.card:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-95px;top:-100px;background:#087bff20;filter:blur(4px);transition:.3s}
+.card:hover{transform:translateY(-8px) rotateX(3deg) rotateY(-3deg);border-color:#20c8ff88;box-shadow:0 20px 55px #0007}
+.card:hover:before{transform:scale(1.6)}
+.card-icon{width:48px;height:48px;display:grid;place-items:center;color:var(--blue);border:1px solid #20c8ff60;background:#20c8ff0b;font-size:1.35rem;margin-bottom:24px}
+.card h3{font-size:1.1rem;margin-bottom:11px}.card p{color:var(--muted);font-size:.88rem;line-height:1.7}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.cube-wrap{height:370px;border:1px solid #173a5b;background:radial-gradient(circle,#087bff20,transparent 55%),#081322;display:grid;place-items:center;overflow:hidden;position:relative}
+.cube{width:125px;height:125px;position:relative;transform-style:preserve-3d;animation:cubespin 15s linear infinite}
+.cube i{position:absolute;inset:0;border:1px solid #47d7ff;background:#087bff0d;box-shadow:inset 0 0 30px #087bff20,0 0 18px #087bff20}
+.cube i:nth-child(1){transform:translateZ(62px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(62px)}.cube i:nth-child(3){transform:rotateY(180deg) translateZ(62px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(62px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(62px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(62px)}
+@keyframes cubespin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.about-copy p{color:var(--muted);line-height:1.85;margin:17px 0 25px}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}.stat strong{font-size:1.6rem;color:var(--blue);display:block}.stat span{font-size:.7rem;color:#8198ae;letter-spacing:1px;text-transform:uppercase}
+.contact-panel{border:1px solid #1b5277;background:radial-gradient(ellipse at 50% 0,#087bff2c,transparent 65%),linear-gradient(130deg,#0d1e32,#080f1e);text-align:center;padding:60px 25px;position:relative;overflow:hidden}
+.contact-panel:after{content:"";position:absolute;inset:12px;border:1px solid #20c8ff1c;pointer-events:none}
+.contact-panel p{max-width:570px;margin:14px auto 25px;color:var(--muted);line-height:1.8}
+footer{border-top:1px solid #ffffff12;padding:27px 0 35px;color:#70869b;font-size:.78rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:820px){.navlinks{display:none}.menu{display:block}.navcta{display:none}.hero{grid-template-columns:1fr;padding-top:42px;min-height:auto}.stage{grid-row:1;height:410px}.hero-copy{text-align:center}.lead{margin:auto}.hero-actions{justify-content:center}.meta{justify-content:center}.cards{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.cube-wrap{height:290px}.f1{left:1%}.f2{right:1%}}
+@media(max-width:480px){.stage{height:340px}.reactor{transform:scale(.8)}.halo{width:290px;height:290px}.halo.two{width:340px;height:340px}.float{padding:10px}.float b{font-size:.72rem}.float small{font-size:.6rem}h1{font-size:3.55rem}.hero{padding-bottom:55px}section{padding:65px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div class="ambient"></div><div class="noise"></div>
+<header><div class="wrap nav">
+<a class="logo" href="#home">HAMID<span> WORLD.</span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#home">HOME</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+<a class="navcta" href="#contact">LET'S CONNECT ↗</a><button class="menu" id="menu" aria-label="Open navigation">☰</button>
+</div></header>
+<main>
+<section class="wrap hero" id="home">
+<div class="hero-copy">
+<div class="tag"><i class="pulse"></i> THE FUTURE STARTS HERE</div>
+<h1>THINK<br><span class="outline">BEYOND</span><br><span class="blue">LIMITS.</span></h1>
+<p class="lead">Welcome to HAMID WORLD — a digital space for ambitious ideas, creative thinking and meaningful innovation. Discover what's possible when imagination meets technology.</p>
+<div class="hero-actions"><a class="btn" href="#services">EXPLORE MORE <span>↗</span></a><a class="btn ghost" href="#about">OUR VISION</a></div>
+<div class="meta"><span>CREATIVITY</span><span>TECHNOLOGY</span><span>VISION</span></div>
+</div>
+<div class="stage" aria-label="Futuristic animated blue 3D orb">
+<div class="halo"></div><div class="halo two"></div>
+<div class="reactor"><div class="shell"></div><div class="cross"></div><div class="reactor-label"><div><strong>HW</strong><small>FUTURE MODE</small></div></div></div>
+<div class="float f1"><b>✦ CREATE THE NEW</b><small>Ideas without limits</small></div>
+<div class="float f2"><b>◈ THINK DIFFERENT</b><small>Make every move count</small></div>
+</div>
+</section>
+<section class="wrap" id="services">
+<div class="section-title reveal"><div class="kicker">01 / WHAT WE DO</div><h2>Ideas engineered<br>for what's next.</h2><p>Explore the possibilities. These are starter service categories — update them to match the real work HAMID WORLD offers.</p></div>
+<div class="cards">
+<article class="card reveal"><div class="card-icon">⌘</div><h3>Digital Experiences</h3><p>Build useful, modern digital experiences that make your brand easier to discover and remember.</p></article>
+<article class="card reveal"><div class="card-icon">✧</div><h3>Creative Direction</h3><p>Turn bold concepts into clear visual ideas, memorable stories and thoughtful design.</p></article>
+<article class="card reveal"><div class="card-icon">↗</div><h3>Future Thinking</h3><p>Explore new opportunities, smarter workflows and practical ways to move forward.</p></article>
+</div>
+</section>
+<section class="wrap about-grid" id="about">
+<div class="cube-wrap reveal"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="about-copy reveal"><div class="kicker">02 / OUR VISION</div><h2>Not just a name.<br>A world of ideas.</h2><p>HAMID WORLD stands for curiosity, ambition and the courage to imagine something better. This is the place to introduce your story, explain what your business does and show visitors why they should work with you.</p><a class="btn" href="#contact">START A CONVERSATION ↗</a><div class="stats"><div class="stat"><strong>01</strong><span>Bold vision</span></div><div class="stat"><strong>∞</strong><span>Possibilities</span></div><div class="stat"><strong>NOW</strong><span>Next chapter</span></div></div></div>
+</section>
+<section class="wrap" id="contact">
+<div class="contact-panel reveal"><div class="kicker">03 / GET IN TOUCH</div><h2>Let's build what's next.</h2><p>Have a project, a question or an idea to explore? Connect with HAMID WORLD and start the conversation.</p><a class="btn" href="mailto:YOUR_EMAIL_HERE">CONTACT HAMID WORLD ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> HAMID WORLD. ALL RIGHTS RESERVED.</span><span>DESIGNED BEYOND THE ORDINARY.</span></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+// Subtle animated star field; respects reduced-motion preferences.
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let stars=[],w=0,h=0,raf=0;
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(110,Math.floor(innerWidth/9))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,a:Math.random()*.55+.12,s:Math.random()*.18+.04}));}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){ctx.fillStyle=`rgba(90,200,255,${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fill();p.y+=p.s*devicePixelRatio;if(p.y>h){p.y=0;p.x=Math.random()*w;}}raf=requestAnimationFrame(draw);}
+resize();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();addEventListener('resize',resize);
+const observer=('IntersectionObserver'in window)?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(el=>observer?observer.observe(el):el.classList.add('visible'));
+document.getElementById('menu').addEventListener('click',()=>{const nav=document.querySelector('.navlinks');const shown=nav.style.display==='flex';nav.style.display=shown?'none':'flex';if(!shown){nav.style.position='absolute';nav.style.top='76px';nav.style.left='0';nav.style.right='0';nav.style.padding='22px';nav.style.background='#050914';nav.style.flexDirection='column';nav.style.alignItems='center';}});
+</script>
+</body>
+</html>
