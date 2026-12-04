@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdulhamid53364-cyber.github.io/hamid-world-new-/sitemap.xml
