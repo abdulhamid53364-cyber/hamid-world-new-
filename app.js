@@ -248,44 +248,4 @@ async function loadMe() {
   if (!currentUser) return;
   const me = await apiFetch("/api/me");
   currentRole = me.role || "user";
-  const bal = Number(me.wallet?.balance || 0).toFixed(2);
-  $("topUserEmail").textContent = me.email || me.uid;
-  $("topUserRole").textContent = currentRole.toUpperCase();
-  $("topUserRole").className = `badge ${currentRole === "admin" ? "admin" : "ok"}`;
-  $("topWalletBadge").textContent = `Balance: ₹${bal}`;
-  $("kpiBalance").textContent = `₹${bal}`;
-  $("kpiOrders").textContent = Number(me.profile?.totalOrders || 0);
-  $("kpiSpent").textContent = `₹${Number(me.profile?.totalSpent || 0).toFixed(2)}`;
-  $("profEmail").textContent = me.email || "-";
-  $("profUid").textContent = me.uid;
-  $("profRole").textContent = currentRole.toUpperCase();
-  $("adminNavTab").style.display = currentRole === "admin" ? "flex" : "none";
-  $("dashboardAuthHint").style.display = "none";
-}
-
-async function bootstrapData() {
-  try {
-    const [pub, svcData] = await Promise.all([apiFetch("/api/public/settings"), apiFetch("/api/services")]);
-    $("backendStatusBadge").textContent = "API: Connected"; $("backendStatusBadge").className = "badge ok";
-    if (pub.announcement) { $("globalAnnouncement").textContent = pub.announcement; $("globalAnnouncement").style.display = "block"; }
-    allServices = svcData.services || [];
-    $("serviceCountPill").textContent = allServices.length; $("kpiServices").textContent = allServices.length;
-    renderServices(); populateOrderServices();
-    if (currentUser) { await loadMe(); loadNotifications(); }
-  } catch (err) { $("backendStatusBadge").textContent = "API: Offline"; $("backendStatusBadge").className = "badge cancelled"; }
-}
-
-onAuthStateChanged(auth, async (user) => {
-  currentUser = user;
-  if (user) { $("authHeaderBtn").style.display = "none"; $("logoutBtn").style.display = "inline-flex"; await loadMe().catch(() => {}); loadNotifications(); }
-  else { currentRole = "guest"; $("authHeaderBtn").style.display = "inline-flex"; $("logoutBtn").style.display = "none"; $("adminNavTab").style.display = "none"; $("topUserEmail").textContent = "Guest Visitor"; $("topUserRole").textContent = "GUEST"; $("topWalletBadge").textContent = "Balance: ₹0.00"; $("dashboardAuthHint").style.display = "block"; }
-});
-
-$("refreshAllBtn").addEventListener("click", bootstrapData);
-$("year").textContent = new Date().getFullYear();
-const canvas = $("stars"), ctx = canvas.getContext("2d");
-let stars = [], w = 0, h = 0;
-function resize() { w = canvas.width = innerWidth * devicePixelRatio; h = canvas.height = innerHeight * devicePixelRatio; stars = Array.from({ length: 70 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + 0.3, s: Math.random() * 0.2 + 0.05 })); }
-function draw() { ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(90,200,255,0.45)"; for (const p of stars) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * devicePixelRatio, 0, Math.PI * 2); ctx.fill(); p.y += p.s * devicePixelRatio; if (p.y > h) { p.y = 0; p.x = Math.random() * w; } } requestAnimationFrame(draw); }
-resize(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) draw(); addEventListener("resize", resize);
-bootstrapData();
+  const bal = Number(me.wallet?.bal
