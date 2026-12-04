@@ -176,28 +176,51 @@
             </div>
           </div>
 
-          <!-- 5. WALLET & FUNDS -->
+          <!-- 5. WALLET & FUNDS (DIRECT UPI QR) -->
           <div class="view" id="view-wallet">
-            <h2>Wallet &amp; Verified Deposits</h2>
+            <h2>Wallet &amp; Instant UPI Deposit</h2>
             <div class="kpi-grid">
               <div class="kpi"><span>Available Balance</span><strong id="walletBalBig">₹0.00</strong></div>
               <div class="kpi"><span>Total Deposited</span><strong id="walletDepBig">₹0.00</strong></div>
               <div class="kpi"><span>Total Spent</span><strong id="walletSpentBig">₹0.00</strong></div>
             </div>
+
             <form class="form-grid" id="addFundsForm">
               <div class="form-row">
                 <label>Amount (INR)
                   <input class="input" id="depositAmountInput" type="number" min="10" max="100000" step="1" value="100" required />
                 </label>
-                <label>Payment Gateway
+                <label>Payment Method
                   <select class="select" id="depositGatewaySelect">
-                    <option value="razorpay">Razorpay (UPI / Cards / NetBanking)</option>
+                    <option value="upi_qr">Direct UPI QR (GPay / PhonePe / Paytm)</option>
                   </select>
                 </label>
               </div>
-              <button class="btn" type="submit">CREATE DEPOSIT REQUEST ↗</button>
+              <button class="btn" type="button" id="generateUpiQrBtn">GENERATE UPI QR CODE ↗</button>
             </form>
-            <div class="alert" id="paymentFeedback" style="display:none"></div>
+
+            <!-- Dynamic UPI QR Card -->
+            <div id="upiQrBox" style="display:none;margin-top:18px;padding:20px;border-radius:16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.35);text-align:center;">
+              <h3 style="margin-bottom:6px;color:#38bdf8;">Scan &amp; Pay via Any UPI App</h3>
+              <p style="font-size:0.9rem;opacity:0.85;margin-bottom:14px;">Pay exact amount: <strong id="qrPayAmount" style="color:#4ade80;font-size:1.1rem;">₹100</strong></p>
+              <div style="background:#ffffff;padding:12px;border-radius:14px;display:inline-block;margin-bottom:12px;">
+                <img id="upiQrImage" src="" alt="HAMID WORLD UPI QR" style="width:210px;height:210px;display:block;" />
+              </div>
+              <div style="margin-bottom:14px;">
+                <span style="font-size:0.85rem;opacity:0.8;">UPI ID: </span>
+                <strong id="upiIdText" style="color:#facc15;user-select:all;">Abdulhamid53364-1@oksbi</strong>
+                <button type="button" class="btn sm ghost" id="copyUpiBtn" style="margin-left:8px;">Copy UPI</button>
+              </div>
+              <div style="max-width:340px;margin:0 auto;text-align:left;">
+                <label style="display:block;font-size:0.85rem;margin-bottom:6px;">Enter 12-Digit UTR / Reference Number after payment:
+                  <input class="input" id="upiUtrInput" type="text" placeholder="e.g. 432198765432" maxlength="20" style="margin-top:6px;" />
+                </label>
+                <button type="button" class="btn" id="submitUpiUtrBtn" style="width:100%;margin-top:10px;">SUBMIT PAYMENT &amp; UTR ✓</button>
+              </div>
+            </div>
+
+            <div class="alert" id="paymentFeedback" style="display:none;margin-top:14px;"></div>
+
             <h3 style="margin-top:24px">Wallet Ledger &amp; Transaction History</h3>
             <div class="table-wrap">
               <table>
@@ -325,6 +348,49 @@
 
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="app.js"></script>
-</body>
-</html>
+  <script>
+    (function () {
+      const UPI_ID = 'Abdulhamid53364-1@oksbi';
+      const PAYEE_NAME = 'HAMID WORLD';
+
+      document.addEventListener('click', async function (e) {
+        if (e.target && e.target.id === 'generateUpiQrBtn') {
+          const amt = Number(document.getElementById('depositAmountInput').value || 0);
+          if (amt < 10) {
+            alert('Minimum deposit amount is ₹10');
+            return;
+          }
+          const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amt.toFixed(2)}&cu=INR`;
+          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiLink)}`;
+          document.getElementById('qrPayAmount').textContent = '₹' + amt.toFixed(2);
+          document.getElementById('upiQrImage').src = qrSrc;
+          document.getElementById('upiQrBox').style.display = 'block';
+        }
+
+        if (e.target && e.target.id === 'copyUpiBtn') {
+          try {
+            await navigator.clipboard.writeText(UPI_ID);
+            e.target.textContent = 'Copied ✓';
+            setTimeout(() => (e.target.textContent = 'Copy UPI'), 2000);
+          } catch (_) {
+            alert('UPI ID: ' + UPI_ID);
+          }
+        }
+
+        if (e.target && e.target.id === 'submitUpiUtrBtn') {
+          const utr = (document.getElementById('upiUtrInput').value || '').trim();
+          const amt = Number(document.getElementById('depositAmountInput').value || 0);
+          if (utr.length < 6) {
+            alert('Please enter a valid 12-digit UTR / Transaction ID');
+            return;
+          }
+          const fb = document.getElementById('paymentFeedback');
+          fb.style.display = 'block';
+          fb.textContent = `Submitting ₹${amt} deposit request (UTR: ${utr})...`;
+
+          const addForm = document.getElementById('addFundsForm');
+          if (addForm) {
+            addForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+          }
+          fb.textContent = `Deposit request for ₹${amt} submitted! (UTR: ${utr}). Admin will verify and credit your wallet shortly.`;
+          doc
