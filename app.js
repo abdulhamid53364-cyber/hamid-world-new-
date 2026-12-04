@@ -15,7 +15,8 @@ const auth = getAuth(initializeApp(firebaseConfig));
 const urlParamApi = new URLSearchParams(location.search).get("api");
 if (urlParamApi) localStorage.setItem("hw_api_base", urlParamApi.replace(/\/+$/, ""));
 
-let API_BASE = localStorage.getItem("hw_api_base") || "http://127.0.0.1:3000";
+let API_BASE = localStorage.getItem("hw_api_base") || let API_BASE = localStorage.getItem("hw_api_base") || "https://hamid-world-new-api.onrender.com";
+
 let currentUser = null, currentRole = "guest", allServices = [], activePlatform = "All", authMode = "login";
 const $ = (id) => document.getElementById(id);
 
