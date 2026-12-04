@@ -213,7 +213,7 @@
               </div>
               <div style="max-width:340px;margin:0 auto;text-align:left;">
                 <label style="display:block;font-size:0.85rem;margin-bottom:6px;">Enter 12-Digit UTR / Reference Number after payment:
-                  <input class="input" id="upiUtrInput" type="text" placeholder="e.g. 432198765432" maxlength="20" style="margin-top:6px;" />
+                  <input class="input" id="upiUtrInput" type="text" placeholder="e.g. 432198765432" maxlength="12" style="margin-top:6px;" />
                 </label>
                 <button type="button" class="btn" id="submitUpiUtrBtn" style="width:100%;margin-top:10px;">SUBMIT PAYMENT &amp; UTR ✓</button>
               </div>
@@ -338,8 +338,8 @@
         <h3>Backend Server URL</h3>
         <button class="icon-btn" id="closeApiModal">✕</button>
       </div>
-      <p class="lead" style="font-size:.86rem;margin-bottom:12px">Enter your HAMID WORLD Node/Express HTTPS URL (or http://127.0.0.1:3000 for local Termux testing).</p>
-      <input class="input" id="apiUrlInput" type="url" placeholder="https://your-api-domain.com" />
+      <p class="lead" style="font-size:.86rem;margin-bottom:12px">Enter your HAMID WORLD Node/Express HTTPS URL.</p>
+      <input class="input" id="apiUrlInput" type="url" placeholder="https://hamid-world-new-api.onrender.com" />
       <div style="display:flex;gap:10px;margin-top:14px">
         <button class="btn" id="saveApiUrlBtn">Save &amp; Reconnect</button>
       </div>
@@ -348,49 +348,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
-    (function () {
-      const UPI_ID = 'Abdulhamid53364-1@oksbi';
-      const PAYEE_NAME = 'HAMID WORLD';
-
-      document.addEventListener('click', async function (e) {
-        if (e.target && e.target.id === 'generateUpiQrBtn') {
-          const amt = Number(document.getElementById('depositAmountInput').value || 0);
-          if (amt < 10) {
-            alert('Minimum deposit amount is ₹10');
-            return;
-          }
-          const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amt.toFixed(2)}&cu=INR`;
-          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiLink)}`;
-          document.getElementById('qrPayAmount').textContent = '₹' + amt.toFixed(2);
-          document.getElementById('upiQrImage').src = qrSrc;
-          document.getElementById('upiQrBox').style.display = 'block';
-        }
-
-        if (e.target && e.target.id === 'copyUpiBtn') {
-          try {
-            await navigator.clipboard.writeText(UPI_ID);
-            e.target.textContent = 'Copied ✓';
-            setTimeout(() => (e.target.textContent = 'Copy UPI'), 2000);
-          } catch (_) {
-            alert('UPI ID: ' + UPI_ID);
-          }
-        }
-
-        if (e.target && e.target.id === 'submitUpiUtrBtn') {
-          const utr = (document.getElementById('upiUtrInput').value || '').trim();
-          const amt = Number(document.getElementById('depositAmountInput').value || 0);
-          if (utr.length < 6) {
-            alert('Please enter a valid 12-digit UTR / Transaction ID');
-            return;
-          }
-          const fb = document.getElementById('paymentFeedback');
-          fb.style.display = 'block';
-          fb.textContent = `Submitting ₹${amt} deposit request (UTR: ${utr})...`;
-
-          const addForm = document.getElementById('addFundsForm');
-          if (addForm) {
-            addForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-          }
-          fb.textContent = `Deposit request for ₹${amt} submitted! (UTR: ${utr}). Admin will verify and credit your wallet shortly.`;
-          doc
+  <script type="module" src="app.js"></script>
+</body>
+                                      </html>
+                                      
