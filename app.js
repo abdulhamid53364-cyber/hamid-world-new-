@@ -1,3 +1,20 @@
+const _origFetch = window.fetch;
+window.fetch = async (...args) => {
+  const res = await _origFetch(...args);
+  if (String(args[0]).includes("/api/admin/")) {
+    const clone = res.clone();
+    const d = await clone.json().catch(() => ({}));
+    if (d && !d.orders) d.orders = [];
+    if (d && !d.payments) d.payments = [];
+    if (d && !d.users) d.users = [];
+    if (d && !d.tickets) d.tickets = [];
+    if (d && !d.logs) d.logs = [];
+    if (d && !d.pricing) d.pricing = d.settings || { markupPercent: 20, minDeposit: 10, announcement: "" };
+    return new Response(JSON.stringify(d), { status: res.status, headers: res.headers });
+  }
+  return res;
+};
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
