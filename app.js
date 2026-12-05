@@ -282,3 +282,80 @@ async function loadAdminTab(tab) {
     } else if (tab === "adm-tickets") {
       const { tickets } = await apiFetch("/api/admin/tickets");
       box.innerHTML = tickets.map((t) => `<div class="alert"><strong>${escapeHtml(t.ticketId)} (${escapeHtml(t.userEmail)}) — ${escapeHtml(t.subject)}</strong>${(t.messages || []).map((m) => `<p>[${escapeHtml(m.sender)}] ${escapeHtml(m.text)}</p>`).join("")}<button class="btn sm" style="margin-top:6px" onclick="adminReplyTicket('${escapeHtml(t.ticketId)}')">Reply</button></div>
+`).join("");
+    } else if (tab === "adm-logs") {
+      const { logs } = await apiFetch("/api/admin/logs");
+      box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Time</th></tr></thead><tbody>${logs.map((l) => `<tr><td>${escapeHtml(l.action)}</td><td>${escapeHtml(l.actorEmail || "")}</td><td>${escapeHtml(l.targetId || "")}</td><td>${escapeHtml(l.createdAt || "")}</td></tr>`).join("")}</tbody></table></div>`;
+    }
+  } catch (err) { box.innerHTML = `<div class="alert error">${escapeHtml(err.message)}</div>`; }
+}
+
+document.querySelectorAll("[data-admintab]").forEach((btn) => btn.addEventListener("click", () => loadAdminTab(btn.dataset.admintab)));
+
+window.adminVerifyPay = async function (paymentId, utrNumber) {
+  try { await apiFetch("/api/admin/payments/approve", { method: "POST", body: JSON.stringify({ paymentId, utrNumber }) }); showToast("Payment approved"); loadAdminTab("adm-payments"); } catch (err) { showToast(err.message); }
+};
+window.adminRefund = async function (orderId) {
+  try { await apiFetch("/api/admin/orders/refund", { method: "POST", body: JSON.stringify({ orderId }) }); showToast("Order refunded"); loadAdminTab("adm-orders"); } catch (err) { showToast(err.message); }
+};
+window.adminReplyTicket = async function (ticketId) {
+  const reply = prompt("Enter admin reply:"); if (!reply) return;
+  try { await apiFetch(`/api/admin/tickets/${ticketId}/reply`, { method: "POST", body: JSON.stringify({ message: reply }) }); showToast("Reply sent"); loadAdminTab("adm-tickets"); } catch (err) { showToast(err.message); }
+};
+
+async function loadMe() {
+  if (!currentUser) return;
+  try {
+    const me = await apiFetch("/api/me");
+    currentRole = me.user?.role || "user";
+    const bal = Number(me.wallet?.balance || 0).toFixed(2);
+    if ($("topUserEmail")) $("topUserEmail").textContent = currentUser.email;
+    if ($("topUserRole")) $("topUserRole").textContent = currentRole.toUpperCase();
+    if ($("topWalletBadge")) $("topWalletBadge").textContent = `Balance: ₹${bal}`;
+    if ($("kpiBalance")) $("kpiBalance").textContent = `₹${bal}`;
+    if ($("kpiOrders")) $("kpiOrders").textContent = me.profile?.totalOrders || 0;
+    if ($("kpiSpent")) $("kpiSpent").textContent = `₹${Number(me.wallet?.totalSpent || 0).toFixed(2)}`;
+    if ($("profEmail")) $("profEmail").textContent = currentUser.email;
+    if ($("profUid")) $("profUid").textContent = currentUser.uid;
+    if ($("profRole")) $("profRole").textContent = currentRole;
+    if ($("adminNavTab")) $("adminNavTab").style.display = currentRole === "admin" ? "flex" : "none";
+  } catch (err) { console.error(err); }
+}
+
+async function bootstrapData() {
+  const badge = $("backendStatusBadge");
+  if (badge) { badge.className = "badge pending"; badge.textContent = "API: Checking..."; }
+  try {
+    const health = await apiFetch("/api/health");
+    if (badge) { badge.className = "badge ok"; badge.textContent = "API: Online"; }
+    const svcRes = await apiFetch("/api/services");
+    allServices = svcRes.services || [];
+    if ($("serviceCountPill")) $("serviceCountPill").textContent = allServices.length;
+    if ($("kpiServices")) $("kpiServices").textContent = allServices.length;
+    renderServices();
+    populateOrderServices();
+  } catch (err) {
+    if (badge) { badge.className = "badge error"; badge.textContent = "API: Offline"; }
+  }
+}
+
+$("refreshAllBtn")?.addEventListener("click", () => { bootstrapData(); if (currentUser) loadMe(); showToast("Synced"); });
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  if (user) {
+    if ($("logoutBtn")) $("logoutBtn").style.display = "inline-flex";
+    if ($("authHeaderBtn")) $("authHeaderBtn").style.display = "none";
+    if ($("dashboardAuthHint")) $("dashboardAuthHint").style.display = "none";
+    await loadMe();
+  } else {
+    currentRole = "guest";
+    if ($("topUserEmail")) $("topUserEmail").textContent = "Guest Visitor";
+    if ($("topUserRole")) $("topUserRole").textContent = "GUEST";
+    if ($("topWalletBadge")) $("topWalletBadge").textContent = "Balance: ₹0.00";
+    if ($("logoutBtn")) $("logoutBtn").style.display = "none";
+    if ($("authHeaderBtn")) $("authHeaderBtn").style.display = "inline-flex";
+    if ($("adminNavTab")) $("adminNavTab").style.display = "none";
+  }
+  bootstrapData();
+});
