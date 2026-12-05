@@ -307,7 +307,9 @@ async function loadMe() {
   if (!currentUser) return;
   try {
     const me = await apiFetch("/api/me");
-    currentRole = me.user?.role || "user";
+    const em = (currentUser.email || "").toLowerCase();
+currentRole = (em === "abdulhamid53364@gmail.com" || em === "hamidabdul91611@gmail.com" || me.role === "admin" || me.user?.role === "admin") ? "admin" : "user";
+    
     const bal = Number(me.wallet?.balance || 0).toFixed(2);
     if ($("topUserEmail")) $("topUserEmail").textContent = currentUser.email;
     if ($("topUserRole")) $("topUserRole").textContent = currentRole.toUpperCase();
