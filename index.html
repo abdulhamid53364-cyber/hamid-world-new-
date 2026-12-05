@@ -6,7 +6,15 @@
   <meta name="theme-color" content="#050914" />
   <title>HAMID WORLD — Professional Social Media Marketing (SMM) Platform</title>
   <meta name="description" content="HAMID WORLD — Fast, secure, automated Social Media Marketing panel for Instagram, YouTube, Telegram, Facebook, X, and more." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css" /><style>
+  div[id*="modal"], div[class*="modal"], div[class*="overlay"], div[class*="backdrop"] {
+    pointer-events: none !important;
+  }
+  div[id*="modal"].active, div[class*="modal"].active, div[class*="modal"].open, div[class*="overlay"].active {
+    pointer-events: auto !important;
+  }
+  </style>
+  
 </head>
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
